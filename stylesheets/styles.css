@@ -1,0 +1,377 @@
+*{
+    font-family: "DM Serif Text", serif;
+    box-sizing: border-box;
+
+
+}
+html, body{
+    margin: 0;
+    padding: 0;
+    
+}
+
+/* CSS variables */
+
+:root{
+--txt-color-header: #f5f5dc;
+--txt-color-hover:#3b0f0f;
+--button-color: #3b0f0f44;
+
+--header-font: "Amarante", serif;
+
+}
+
+/* keyframes */
+
+@keyframes buttonPress {
+  0% {transform: scale(1);}
+  50% {transform: scale(0.85);}
+  100% {transform: scale(1);} /* this returns the button to original size */
+}
+
+/* blocked off code is just what i wrote without using 
+css grid because im not fully confident in it yet*/
+
+
+/* header */
+
+
+/*header{
+   display: flex;
+   justify-content: space-between;
+   align-items: center;
+   padding-right: 10px;
+   padding-left: 10px;
+   height: 70px;
+   color:beige;
+}*/
+
+.headerandhome{
+  padding-right: 10px;
+
+}
+header{
+  display: grid;
+  grid-template-columns: auto auto;
+  align-items: center;
+  place-content: end space-between;
+  color: var(--txt-color-header);
+
+}
+
+/* Header title */
+#header-title a{
+font-family: var(--header-font);
+text-decoration: none;
+font-size: 50px;
+padding-left: 10px;
+}
+#header-title a:visited{color:var(--txt-color-header);}
+#header-title a:link{color:var(--txt-color-header);}
+
+
+/* search bar */
+nav button{
+    font-size: medium;
+    background-color: #808080;
+    color: ;
+}
+nav form{margin-left: 27%;}
+
+
+/* header links */
+nav a{
+    text-decoration: none;
+    font-size: larger;
+    margin-right: 10px;
+}
+
+nav a:visited{color:var(--txt-color-header);}
+nav a:link{color:var(--txt-color-header);}
+nav a:hover{color:var(--txt-color-hover);}
+
+
+/* homepage image and buttons */
+.headerandhome{
+  height: 500px;
+  background-image: url("../images/bg-image.jpg");
+  background-repeat: no-repeat;
+  background-size: 100%;
+  margin: 0%;
+  padding: 0;
+}
+
+.buttons{
+display: flex;
+justify-content: center;
+margin-top: 20%;
+}
+
+button{
+    margin: 10px;
+    border-radius: 2px;
+    font-size: x-large;
+    border: none;
+    background-color: var(--button-color);
+    color: var(--txt-color-header);
+    transition: transform 0.2s ease-out; 
+}
+
+button:hover{background-color:var(--txt-color-header);color: var(--txt-color-hover);}
+button:active{animation: buttonPress 0.3s ease-out forwards;}
+
+
+/* homepage content */
+
+h2{
+    padding: 10px;
+}
+
+/*.intro{
+     display: flex;
+    align-items: flex-start;
+     padding: 10px;
+     width:1000px;
+}
+.intro img{
+    height: 250px;
+    width: auto;
+    margin-left: 20px;
+    padding-top: 20px;
+}
+.intro article{
+    margin-left: 10px;
+}*/
+
+.intro{
+    padding: 10px;
+    display: grid;
+    grid-template-columns: auto auto;
+    column-gap: 15px;
+
+}
+
+.intro img{
+    height: 250px;
+    width: auto;
+    margin-left: 20px;
+    padding-top: 20px;
+}
+
+.home-second{
+    width: 95%;
+    margin: auto;
+}
+
+.home-second h3{
+    text-align: center;
+}
+
+.home-images{
+    display: grid;
+    grid-template-columns: 1fr 1fr 1fr;
+    justify-items: center;
+
+}
+.home-images img{
+    width: 100%;
+    height: auto;
+    padding: 10px;
+}
+
+
+/* footer */
+/*footer{
+   display: flex;
+   align-items: center;
+   padding: 10px;
+   background-color: lightgrey;
+}*/
+
+footer{
+    display: grid;
+    grid-template-columns: 2fr 12fr 1fr 1fr;
+    align-items: center;
+    background-color: #d3d3d3;
+    column-gap: 0;
+    margin-bottom: 0;
+
+}
+
+.footer-links{
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    column-gap: 30px;
+}
+footer p{
+padding-left: 10px;}
+
+footer img{
+    height: 50px;  
+}
+
+
+
+
+
+
+
+
+/* Media queries */
+
+/* Extra small devices (phones, 600px and down) */
+@media only screen and (max-width: 600px)  {
+
+    header {
+        grid-template-columns: 1fr;
+        text-align: center;
+        row-gap: 10px;
+    }
+
+    nav {
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+    }
+
+    nav form {
+        width: 90%;
+        margin: 0;
+    }
+
+    #search-input {
+        width: 40%;
+    }
+
+    nav a {
+        padding: 4px 0;
+    }
+
+    .headerandhome {
+        height: 400px;
+        background-size: cover;
+        background-position: center;
+    }
+
+    .buttons {
+       display: none;
+    }
+
+    .buttons button {
+        width: 100%;
+        font-size: large;
+    }
+
+    .intro {
+        display: grid;
+        grid-template-columns: 1fr;
+
+    }
+
+    .intro h3{
+        text-align: center;
+    }
+
+    .intro img {
+        margin: 0 auto;
+        width: 100%;
+        height: auto;
+    }
+
+
+                    .home-images{
+                     display: flex;
+                     flex-direction: column;
+                     align-items: center;
+                     height: auto;
+                    }
+                    .home-images img{
+                        width: 90vw;
+                    }
+
+    footer {
+        grid-template-columns: 2fr;
+        padding: 15px 0;
+    }
+
+    .footer-links{
+    grid-template-columns: 1fr 5fr;
+    column-gap: 0px;
+    }
+}
+
+/* Medium devices*/
+@media only screen and (min-width: 600px) and (max-width: 992px) {
+
+    header {
+        grid-template-columns: auto auto;
+        text-align: left;
+        row-gap: 0;
+    }
+
+       nav {
+        display: flex;
+        flex-direction: column;
+        text-align: right;
+        font-size: larger;
+    }
+
+
+    .headerandhome {
+        background-size: cover;
+        background-position: center;
+    }
+
+
+    nav form {
+        margin-left: 20%;
+        width: auto;
+    }
+       #search-input {
+        width: 50%;
+    }
+
+
+
+    .intro {
+    display: grid;
+    grid-template-columns: 1fr;
+
+    }
+
+    .intro h3{
+        text-align: center;
+    }
+
+    .intro img {
+        margin: 0 auto;
+        width: 100%;
+        height: auto;
+        order: 2;
+    }
+
+
+    .buttons {
+        flex-direction: row;
+        margin-top: 25%;
+    }
+
+                    .home-images{
+                     display: flex;
+                     flex-direction: column;
+                     align-items: center;
+                     height: auto;
+                    }
+                    .home-images img{
+                        width: 90vw;
+                    }
+    footer {
+        grid-template-columns: 1fr 7fr;
+        text-align: left;
+    }
+    .footer-links{
+        grid-template-columns: 1fr 7fr;
+  
+    }
+}
+
